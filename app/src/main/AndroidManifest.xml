@@ -1,0 +1,41 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:label="SmartMeeting"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+        <!-- Foreground Service -->
+        <service
+            android:name="com.example.myapplication.sensors.SensorForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="shortService"
+            />
+
+        <!-- Główna aktywność -->
+        <activity
+            android:name="com.example.myapplication.ui.MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- Odbiornik powiadomień – MUSI BYĆ W APPLICATION -->
+        <receiver
+            android:name=".notifications.MeetingNotificationReceiver"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
